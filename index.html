@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PenaltyRoyale.le - Penalty Shootout Tournament</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    color: #222;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+  }
+  header {
+    background-color: #1e90ff;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  h1 {
+    margin: 0 0 10px 0;
+  }
+  .lang-toggle {
+    margin: 10px 0 30px 0;
+    text-align: right;
+  }
+  button.lang-btn {
+    margin-left: 10px;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #1e90ff;
+    color: white;
+  }
+  button.lang-btn.active {
+    background-color: #104e8b;
+  }
+  section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+  }
+  h2 {
+    color: #1e90ff;
+  }
+  label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: 600;
+  }
+  input[type="text"], input[type="email"], input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+  .small-input {
+    width: 70px;
+  }
+  .team-members {
+    margin-top: 10px;
+    margin-bottom: 15px;
+  }
+  .team-member {
+    margin-bottom: 10px;
+  }
+  button#submitBtn {
+    background-color: #1e90ff;
+    color: white;
+    font-weight: 700;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+  button#submitBtn:hover {
+    background-color: #104e8b;
+  }
+  .confirmation {
+    margin-top: 15px;
+    background: #d4edda;
+    color: #155724;
+    border-radius: 6px;
+    padding: 10px;
+    border: 1px solid #c3e6cb;
+    display: none;
+  }
+  pre.rules-text {
+    white-space: pre-wrap;
+    background: #eef5ff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #b3d1ff;
+    font-family: monospace;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  #viewRegsBtn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  #viewRegsBtn:hover {
+    background-color: #1c7c2e;
+  }
+  #registrationsList {
+    margin-top: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: monospace;
+    white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="title-en">PenaltyRoyale.le - Penalty Shootout Tournament</h1>
+  <h1 id="title-lb" style="display:none;">PenaltyRoyale.le - Elefmeter Tournoi</h1>
+  <div class="lang-toggle">
+    <span id="langLabel-en">Language:</span>
+    <span id="langLabel-lb" style="display:none;">Sprooch:</span>
+    <button class="lang-btn active" id="btnEn">English</button>
+    <button class="lang-btn" id="btnLb">Lëtzebuergesch</button>
+  </div>
+</header>
+
+<section id="info-section-en">
+  <h2>Info</h2>
+  <p><strong>Date:</strong> 15 December 2025</p>
+  <p><strong>Location:</strong> 3A Rue de Beyren, L-5376 Uebersyren (Schuttrange)</p>
+  <p><strong>Organized by:</strong> Lënster Lycée International School</p>
+  <p><strong>Age restriction:</strong> Players must be 16+. Younger players may participate only accompanied by an adult in the same team.</p>
+</section>
+<section id="info-section-lb" style="display:none;">
+  <h2>Informatiounen</h2>
+  <p><strong>Datum:</strong> 15. Dezember 2025</p>
+  <p><strong>Plaz:</strong> 3A Rue de Beyren, L-5376 Uebersyren (Schuttrange)</p>
+  <p><strong>Organiséiert vum:</strong> Lënster Lycée International School</p>
+  <p><strong>Altersbeschränkung:</strong> Spiller mussen 16+ sinn. Jonker däerfen nëmmen zesumme mat engem Erwuessene an der selwechter Equipe matspillen.</p>
+</section>
+
+<section id="rules-section-en">
+  <h2>Game Rules</h2>
+  <pre class="rules-text">
+* 5 penalties per match per team. If draw after penalties:
+  - Group phase: match ends as a draw.
+  - Knockout rounds: continue normally until a winner.
+
+* Group phase: 12 groups of 6 teams. Top 4 qualify directly to knockouts.
+  5th & 6th place teams play lucky loser round with chance to qualify.
+  Organizers reserve right to adapt format depending on team numbers.
+
+* Group phase scoring:
+  - Win: 3 points
+  - Draw: 1 point
+  - Tie-breakers: goal difference, goals scored, head-to-head, coin toss.
+  </pre>
+</section>
+<section id="rules-section-lb" style="display:none;">
+  <h2>Spillreegelen (Game Rules)</h2>
+  <pre class="rules-text">
+* 5 Elefmeter pro Match ginn vun all Equipe geschoss. Ass dann Gläichstand gëtt de Match gewert (Gruppenphase) oder am normalen Roulement weidergespillt bis e Gewënner feststeet (K.O. Ronnen)
+
+* Et gëtt eng Gruppephase mat 12 Gruppen à 6 Equippen wou sech déi 4 éischt jeweils direkt fir d'K.O. Ronnen qualifizéieren. Déi 5. a 6. plazéiert Equippen spillen eng Lucky Loser Ronn a kënne sech iwwert de Wee och nach mat bësse Chance qualifizéieren. Duerno geet et an d'K.O. Phase bis hinn zu de Finallen. Den Organisateur behält sech d'Recht viir fir de Modus un d'Unzuel vun den Equippen ze adaptéieren.
+
+* An de Gruppenphasen ginn et 3 Punkten fir een gewonnenen Match an 1 Punkt bei engem Glaichspill. Am Fall vu Glaichstand an der Tabell zielt d’Goalverhältnis, dann dei geschossen Goaler an, dann den direkten Verglaich sollt dann nach emmer kee Gewenner feststoen, gett geloust (Mënzworf)
+  </pre>
+</section>
+
+<section id="general-rules-en">
+  <h2>General Rules</h2>
+  <pre class="rules-text">
+* Players may only play for one team.
+
+* No player substitutions allowed during the tournament.
+
+* Forfeit given to any team unsportsmanlike towards referees or opponents.
+
+* Teams not present after second call forfeit 3-0.
+
+* Teams must register all players at least 30 minutes before tournament.
+
+* Results signed by team leaders after each match.
+
+* FIFA/UEFA rules apply.
+
+* No smoking on site.
+
+* No outside food or drinks allowed.
+  </pre>
+</section>
+<section id="general-rules-lb" style="display:none;">
+  <h2>Allgemeng Reegelen (General Rules)</h2>
+  <pre class="rules-text">
+* All Spiller daerf nemmen bei enger Equipe matspillen.
+
+* Während dem Tournoi dierfen keng Spiller ausgetosch gin.
+
+* Forfait verleiert dei Equipe, dei sech onsportlech vis-à-vis vum Responsablen/Arbiter vum Terrain behellt, awer och vis-à- vis vun der aanerer Equipe.
+
+* As eng Equipe nom zweetem Opruff net um Terrain verleiert se 3-0 Forfait.
+
+* Speitstens 30 Minuten virum Tournoi muss d’Equipe sech mat den Nimm vun all Spiller ungemellt hun
+
+* No all Match get d’Resultat mat enger Ennerschreft vum Responsablen vun den 2 Equipen valideiert.
+
+* Gespillt get no den normalen FIFA/UEFA Regelen.
+
+* Et ass net erlaabt um Terrain ze fëmmen
+
+* Et ass net erlaabt Iessen an Drénken ze consomméieren waat net um Site kaaft ginn ass.
+  </pre>
+</section>
+
+<section id="team-rules-en">
+  <h2>Team Rules</h2>
+  <pre class="rules-text">
+* Team consists of minimum 5 and maximum 6 players (including goalkeeper).  
+  Teams may continue with fewer than 5, but shoot only as many penalties as players.
+
+* Minimum age 16 years, except when playing together with parents in same team.
+
+* Number of teams limited by organizer.
+
+* Registration fee: None.
+
+* On-site registration possible if space available.
+  </pre>
+</section>
+<section id="team-rules-lb" style="display:none;">
+  <h2>Equipe Reegelen (Team Rules)</h2>
+  <pre class="rules-text">
+* Eng Equipe besteet aus minimal 5 a maximal 6 Persounen, dorenner ee Keeper. Während dem Tournoi kann eng Equipe mat manner wei 5 Leit weider spillen. Et gin deen Moment awer och nemmen souvill Elefmeter geschoss, wéi Leit an der Equipe sinn.
+
+* De Mindesalter as op 16 Joer festgeluecht, mat Ausnahm et spillt zesummen mat senge Elteren an enger Equipe.
+
+* D’Unzuel vun den Equipen ass vum Organisateur limitéiert.
+
+* Et gëtt keng Startgebühr.
+
+* Op der Plaz unzemellen ass méiglech wann nach Plaz ass.
+  </pre>
+</section>
+
+<!-- Registration Form -->
+<section id="registration-section">
+  <h2 id="form-title-en">Register Your Team</h2>
+  <h2 id="form-title-lb" style="display:none;">Mellt Äert Team un</h2>
+
+  <form id="regForm">
+    <label for="teamName" id="teamNameLabel-en">Team Name</label>
+    <label for="teamName" id="teamNameLabel-lb" style="display:none;">Equipe Numm</label>
+    <input type="text" id="teamName" name="teamName" required minlength="2" />
+
+    <label for="responsibleName" id="respNameLabel-en">Responsible Person Name</label>
+    <label for="responsibleName" id="respNameLabel-lb" style="display:none;">Responsabel Numm</label>
+    <input type="text" id="responsibleName" name="responsibleName" required minlength="2" />
+
+    <label for="responsibleAge" id="respAgeLabel-en">Responsible Person Age</label>
+    <label for="responsibleAge" id="respAgeLabel-lb" style="display:none;">Responsabel Alter</label>
+    <input type="number" id="responsibleAge" name="responsibleAge" required min="10" max="100" />
+
+    <label for="responsibleEmail" id="respEmailLabel-en">Responsible Person Email</label>
+    <label for="responsibleEmail" id="respEmailLabel-lb" style="display:none;">Responsabel Email</label>
+    <input type="email" id="responsibleEmail" name="responsibleEmail" required />
+
+    <div class="team-members">
+      <strong id="teamMembersTitle-en">Team Members (up to 6 players including responsible person)</strong>
+      <strong id="teamMembersTitle-lb" style="display:none;">Equipe Spiller (bis zu 6 Persounen inkl. Responsabel)</strong>
+
+      <div id="membersInputs">
+        <!-- Will generate 6 fields: Name + Age each -->
+      </div>
+    </div>
+
+    <button type="submit" id="submitBtn">Submit Registration</button>
+  </form>
+  <div class="confirmation" id="confirmationMessage">Thank you! Your team registration has been recorded.</div>
+  <button id="viewRegsBtn">View All Registrations</button>
+  <pre id="registrationsList" style="display:none;"></pre>
+</section>
+
+<script>
+  const maxPlayers = 6; // including responsible person
+
+  // Generate player input fields (Name + Age)
+  const membersDiv = document.getElementById('membersInputs');
+  for(let i = 1; i <= maxPlayers; i++) {
+    const div = document.createElement('div');
+    div.className = 'team-member';
+    div.innerHTML = `
+      <label for="playerName${i}" class="playerNameLabel-en">Player ${i} Name</label>
+      <label for="playerName${i}" class="playerNameLabel-lb" style="display:none;">Spiller ${i} Numm</label>
+      <input type="text" id="playerName${i}" name="playerName${i}" minlength="2" ${i === 1 ? 'required' : ''} />
+      <label for="playerAge${i}" class="playerAgeLabel-en">Player ${i} Age</label>
+      <label for="playerAge${i}" class="playerAgeLabel-lb" style="display:none;">Spiller ${i} Alter</label>
+      <input type="number" id="playerAge${i}" name="playerAge${i}" min="1" max="100" ${i === 1 ? 'required' : ''} />
+    `;
+    membersDiv.appendChild(div);
+  }
+
+  // Language toggle buttons
+  const btnEn = document.getElementById('btnEn');
+  const btnLb = document.getElementById('btnLb');
+
+  btnEn.onclick = () => switchLanguage('en');
+  btnLb.onclick = () => switchLanguage('lb');
+
+  function switchLanguage(lang) {
+    const isEn = lang === 'en';
+
+    // Toggle headers
+    document.getElementById('title-en').style.display = isEn ? 'block' : 'none';
+    document.getElementById('title-lb').style.display = isEn ? 'none' : 'block';
+
+    // Toggle language label
+    document.getElementById('langLabel-en').style.display = isEn ? 'inline' : 'none';
+    document.getElementById('langLabel-lb').style.display = isEn ? 'none' : 'inline';
+
+    // Toggle sections
+    const showEls = document.querySelectorAll('[id$="-en"]');
+    const hideEls = document.querySelectorAll('[id$="-lb"]');
+
+    showEls.forEach(el => {
+      el.style.display = isEn ? 'block' : 'none';
+    });
+    hideEls.forEach(el => {
+      el.style.display = isEn ? 'none' : 'block';
+    });
+
+    // Toggle form labels
+    toggleFormLabels(isEn);
+
+    // Toggle buttons active state
+    btnEn.classList.toggle('active', isEn);
+    btnLb.classList.toggle('active', !isEn);
+  }
+
+  function toggleFormLabels(isEn) {
+    const togglePairs = [
+      ['teamNameLabel-en', 'teamNameLabel-lb'],
+      ['respNameLabel-en', 'respNameLabel-lb'],
+      ['respAgeLabel-en', 'respAgeLabel-lb'],
+      ['respEmailLabel-en', 'respEmailLabel-lb'],
+      ['teamMembersTitle-en', 'teamMembersTitle-lb'],
+      ['form-title-en', 'form-title-lb'],
+    ];
+    togglePairs.forEach(([enId, lbId]) => {
+      document.getElementById(enId).style.display = isEn ? 'block' : 'none';
+      document.getElementById(lbId).style.display = isEn ? 'none' : 'block';
+    });
+
+    // Player labels
+    for(let i=1; i<=maxPlayers; i++) {
+      const nameEn = document.querySelector(`#playerName${i} ~ label.playerNameLabel-en`);
+      const nameLb = document.querySelector(`#playerName${i} ~ label.playerNameLabel-lb`);
+      const ageEn = document.querySelector(`#playerAge${i} ~ label.playerAgeLabel-en`);
+      const ageLb = document.querySelector(`#playerAge${i} ~ label.playerAgeLabel-lb`);
+
+      if(nameEn && nameLb && ageEn && ageLb) {
+        // This structure doesn't support label after input, so let's fix the approach:
+        // Actually, labels are before inputs, so better to toggle them with classes:
+
+        // We'll toggle all labels with .playerNameLabel-en / .playerNameLabel-lb
+      }
+    }
+
+    // Toggle all .playerNameLabel-en and .playerNameLabel-lb visibility
+    document.querySelectorAll('.playerNameLabel-en').forEach(el => el.style.display = isEn ? 'block' : 'none');
+    document.querySelectorAll('.playerNameLabel-lb').forEach(el => el.style.display = isEn ? 'none' : 'block');
+    document.querySelectorAll('.playerAgeLabel-en').forEach(el => el.style.display = isEn ? 'block' : 'none');
+    document.querySelectorAll('.playerAgeLabel-lb').forEach(el => el.style.display = isEn ? 'none' : 'block');
+  }
+
+  switchLanguage('en'); // default to English
+
+  // Form submission logic
+  const form = document.getElementById('regForm');
+  const confirmation = document.getElementById('confirmationMessage');
+  const regsListBtn = document.getElementById('viewRegsBtn');
+  const regsList = document.getElementById('registrationsList');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    // Validate ages (players 16+ or with responsible person present)
+    // Simple check: Responsible person age and all team members' ages >= 1 (already required)
+    // Detailed validation could be added here
+
+    // Gather data
+    const registration = {
+      teamName: form.teamName.value.trim(),
+      responsibleName: form.responsibleName.value.trim(),
+      responsibleAge: Number(form.responsibleAge.value),
+      responsibleEmail: form.responsibleEmail.value.trim(),
+      members: []
+    };
+
+    for(let i=1; i <= maxPlayers; i++) {
+      const pName = form[`playerName${i}`].value.trim();
+      const pAge = form[`playerAge${i}`].value;
+      if(pName !== '') {
+        registration.members.push({name: pName, age: Number(pAge)});
+      }
+    }
+
+    // Basic age validation: if any member <16, responsible person must be >= 18 (adult)
+    // Or just warn? For now, just store the data.
+
+    // Save to localStorage
+    let allRegs = JSON.parse(localStorage.getItem('penaltyRegistrations') || '[]');
+    allRegs.push(registration);
+    localStorage.setItem('penaltyRegistrations', JSON.stringify(allRegs));
+
+    // Show confirmation
+    confirmation.style.display = 'block';
+
+    // Reset form
+    form.reset();
+
+    // Scroll to confirmation
+    confirmation.scrollIntoView();
+  });
+
+  regsListBtn.onclick = () => {
+    const allRegs = JSON.parse(localStorage.getItem('penaltyRegistrations') || '[]');
+    if(allRegs.length === 0) {
+      regsList.textContent = 'No registrations yet.';
+    } else {
+      regsList.textContent = allRegs.map((reg, i) => {
+        return `#${i+1} Team: ${reg.teamName}\nResponsible: ${reg.responsibleName} (Age: ${reg.responsibleAge}, Email: ${reg.responsibleEmail})\nMembers:\n${reg.members.map(m => ` - ${m.name} (Age: ${m.age})`).join('\n')}\n-------------------------`;
+      }).join('\n\n');
+    }
+    regsList.style.display = regsList.style.display === 'none' ? 'block' : 'none';
+    regsList.scrollIntoView();
+  }
+</script>
+
+</body>
+</html>
